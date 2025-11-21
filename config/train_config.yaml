@@ -1,0 +1,87 @@
+# Training Configuration for OBB YOLO Model
+# This file contains all training parameters for fine-tuning an oriented bounding box YOLO model
+
+# Dataset Configuration
+dataset:
+  path: 'config/data.yaml'  # Path to dataset.yaml configuration file
+
+# Model Configuration
+model:
+  pretrained: '/home/tyler/Documents/yolo_wire/wire_yolo_trainer/pretrained/yolo11n-obb.pt'  # Pretrained OBB model (yolov8n-obb.pt, yolov8s-obb.pt, yolov8m-obb.pt, yolov8l-obb.pt, yolov8x-obb.pt)
+  task: 'obb'  # Task type (obb for oriented bounding boxes)
+
+# Training Configuration
+training:
+  epochs: 100
+  batch: 16
+  imgsz: 640  # Image size for training
+  device: '0'  # GPU ID (e.g., '0', '1') or 'cpu'
+  workers: 8  # Number of data loading workers
+  seed: 42  # Random seed for reproducibility
+  deterministic: true  # Enable deterministic training
+
+# Project Configuration
+project:
+  project_dir: 'runs/'  # Project directory for saving results
+  name: 'wire_obb'  # Experiment name
+  exist_ok: false  # Allow overwriting existing project/name
+
+# Training Control
+control:
+  patience: 50  # Early stopping patience
+  save_period: 10  # Save checkpoint every N epochs
+  resume: false  # Resume training from last checkpoint
+  fraction: 1.0  # Dataset fraction to use (1.0 = 100%)
+  val: true  # Enable validation
+  plots: true  # Generate training plots
+  close_mosaic: 10  # Disable mosaic augmentation in the last N epochs (0 = never disable)
+  save_batch_images_per_epoch: true  # Save training batch images at the end of each epoch
+
+# Optimizer Settings
+optimizer:
+  optimizer: 'AdamW'  # Optimizer type (AdamW, SGD, Adam)
+  lr0: 0.01  # Initial learning rate
+  lrf: 0.01  # Final learning rate factor (lr0 * lrf)
+  momentum: 0.937  # SGD momentum/Adam beta1
+  weight_decay: 0.0005  # Weight decay
+  warmup_epochs: 3.0  # Warmup epochs
+  warmup_momentum: 0.8  # Warmup initial momentum
+  warmup_bias_lr: 0.1  # Warmup initial bias lr
+
+# Loss Weights
+loss:
+  box: 7.5  # Box loss gain
+  cls: 0.5  # Class loss gain
+  dfl: 1.5  # DFL loss gain
+
+# Data Augmentation - Geometric Transformations
+augmentation_geometric:
+  hsv_h: 0.015  # Hue augmentation (±hsv_h)
+  hsv_s: 0.7  # Saturation augmentation (±hsv_s)
+  hsv_v: 0.4  # Value (brightness) augmentation (±hsv_v)
+  degrees: 35.0  # Rotation augmentation (-degrees to +degrees)
+  translate: 0.4  # Translation augmentation (fraction of image size)
+  scale: 0.5  # Scale augmentation (1 - scale to 1 + scale)
+  shear: 5.0  # Shear augmentation (-shear to +shear degrees)
+  fliplr: 0.5  # Horizontal flip probability
+  mosaic: 0.0  # Mosaic augmentation probability (0.0 to 1.0). Set to 0.0 to disable mosaic augmentation
+
+# Data Augmentation - Color/HSV Transformations
+augmentation_color:
+  hsv_h: 0.015  # Hue augmentation (±hsv_h)
+  hsv_s: 0.7  # Saturation augmentation (±hsv_s)
+  hsv_v: 0.4  # Value (brightness) augmentation (±hsv_v)
+
+# Additional Training Parameters
+advanced:
+  augment: true  # Enable augmentations
+  rect: false  # Rectangular training
+  cos_lr: false  # Cosine learning rate scheduler
+  amp: true  # Automatic Mixed Precision
+  multi_scale: false  # Multi-scale training
+  freeze: null  # Freeze layers (null = none, or list of layer indices)
+  profile: false  # Profile ONNX and TensorRT speeds during training
+  verbose: true  # Verbose output
+  pretrained: true  # Use pretrained weights
+  erasing: 0.0  # Random erasing probability (0.0 to 1.0). Set to 0.0 to disable. Not recommended for thin objects like wires
+

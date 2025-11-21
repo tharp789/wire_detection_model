@@ -1,0 +1,23 @@
+# Data Splitting Configuration
+# This file configures how to split raw data folders into train/val/test sets
+
+# Raw Data Configuration
+raw_data:
+  root_path: '/home/tyler/Documents/yolo_wire/raw_data/'  # Root directory containing multiple data folders
+  yolo_folder: 'yolo_generation'
+
+# Split Configuration
+split:
+  train_ratio: 0.7  # Training set ratio (70%)
+  val_ratio: 0.2    # Validation set ratio (20%)
+  test_ratio: 0.1   # Test set ratio (10%)
+  seed: 42  # Random seed for reproducibility
+
+# Output Configuration
+output:
+  output_dir: '/home/tyler/Documents/yolo_wire/final_dataset/'  # Output directory for split dataset
+
+structure:
+  images_subfolder: 'images'  # Subfolder name for images (or '') if images are in root
+  labels_subfolder: 'labels'  # Subfolder name for labels (or '') if labels are in root
+

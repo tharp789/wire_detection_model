@@ -1,0 +1,9 @@
+path: /home/tyler/Documents/yolo_wire/final_dataset  # dataset root dir
+train: train # train images (relative to 'path') 1411 images
+val: val # val images (relative to 'path') 458 images
+test: test # test images (optional) 937 images
+
+# Classes
+nc: 1
+names:
+  0: wire
