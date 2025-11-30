@@ -210,8 +210,8 @@ def run_video_inference(
 
 def main():
     model_path = '/home/tyler/Documents/yolo_wire/wire_yolo_trainer/models/first_best_1115.pt'
-    video_path = '/home/tyler/Documents/yolo_wire/ood_data/03_acfa/rgb_video.mp4'
-    output_path = '/home/tyler/Documents/yolo_wire/ood_data/03_acfa/yolo_predictions.mp4'
+    video_path = '/media/tyler/hummingbird/wire_tracking_05-07_40fov/rgb_video.mp4'
+    output_path = '/media/tyler/hummingbird/wire_tracking_05-07_40fov/yolo_inference.mp4'
     imgsz = 640
     conf = 0.4
     iou = 0.7
